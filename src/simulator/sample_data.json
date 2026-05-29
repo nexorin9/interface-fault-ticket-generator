@@ -1,0 +1,182 @@
+[
+  {
+    "timestamp": "2026-05-29T08:15:30",
+    "level": "ERROR",
+    "error_code": "TIMEOUT",
+    "source_system": "HIS",
+    "target_system": "PACS",
+    "message": "Connection to PACS timed out after 60s",
+    "raw_line": "[2026-05-29T08:15:30] [ERROR] [HIS->PACS] TIMEOUT Connection to PACS timed out after 60s"
+  },
+  {
+    "timestamp": "2026-05-29T08:16:45",
+    "level": "ERROR",
+    "error_code": "AUTH_FAIL",
+    "source_system": "LIS",
+    "target_system": "EMR",
+    "message": "Authentication failed for interface EMR: invalid token",
+    "raw_line": "[2026-05-29T08:16:45] [ERROR] [LIS->EMR] AUTH_FAIL Authentication failed for interface EMR: invalid token"
+  },
+  {
+    "timestamp": "2026-05-29T08:20:10",
+    "level": "ERROR",
+    "error_code": "CONNECTION_REFUSED",
+    "source_system": "HIS",
+    "target_system": "LIS",
+    "message": "Connection refused by LIS on port 8081",
+    "raw_line": "[2026-05-29T08:20:10] [ERROR] [HIS->LIS] CONNECTION_REFUSED Connection refused by LIS on port 8081"
+  },
+  {
+    "timestamp": "2026-05-29T08:25:00",
+    "level": "WARN",
+    "error_code": "SCHEMA_MISMATCH",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Schema mismatch: field patient_id type string != null",
+    "raw_line": "[2026-05-29T08:25:00] [WARN] [LIS->HIS] SCHEMA_MISMATCH Schema mismatch: field patient_id type string != null"
+  },
+  {
+    "timestamp": "2026-05-29T08:30:15",
+    "level": "ERROR",
+    "error_code": "NULL_POINTER",
+    "source_system": "EMR",
+    "target_system": "PACS",
+    "message": "NullPointerException at com.hospital.pacs.service: response data missing required field",
+    "raw_line": "[2026-05-29T08:30:15] [ERROR] [EMR->PACS] NULL_POINTER NullPointerException at com.hospital.pacs.service: response data missing required field"
+  },
+  {
+    "timestamp": "2026-05-29T08:35:00",
+    "level": "ERROR",
+    "error_code": "SERVICE_UNAVAILABLE",
+    "source_system": "EMR",
+    "target_system": "HIS",
+    "message": "Service HIS is currently unavailable",
+    "raw_line": "[2026-05-29T08:35:00] [ERROR] [EMR->HIS] SERVICE_UNAVAILABLE Service HIS is currently unavailable"
+  },
+  {
+    "timestamp": "2026-05-29T08:40:30",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Successfully sent 50 records to EMR",
+    "raw_line": "[2026-05-29T08:40:30] [INFO] [HIS->EMR] SUCCESS Successfully sent 50 records to EMR"
+  },
+  {
+    "timestamp": "2026-05-29T08:42:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Heartbeat check to HIS OK",
+    "raw_line": "[2026-05-29T08:42:00] [INFO] [PACS->HIS] HEARTBEAT Heartbeat check to HIS OK"
+  },
+  {
+    "timestamp": "2026-05-29T08:45:15",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Successfully sent 120 records to HIS",
+    "raw_line": "[2026-05-29T08:45:15] [INFO] [LIS->HIS] SUCCESS Successfully sent 120 records to HIS"
+  },
+  {
+    "timestamp": "2026-05-29T08:50:00",
+    "level": "WARN",
+    "error_code": "TIMEOUT",
+    "source_system": "EMR",
+    "target_system": "LIS",
+    "message": "Connection to LIS timed out after 90s",
+    "raw_line": "[2026-05-29T08:50:00] [WARN] [EMR->LIS] TIMEOUT Connection to LIS timed out after 90s"
+  },
+  {
+    "timestamp": "2026-05-29T09:00:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "RIS",
+    "target_system": "EMR",
+    "message": "Successfully sent 30 records to EMR",
+    "raw_line": "[2026-05-29T09:00:00] [INFO] [RIS->EMR] SUCCESS Successfully sent 30 records to EMR"
+  },
+  {
+    "timestamp": "2026-05-29T09:05:30",
+    "level": "ERROR",
+    "error_code": "AUTH_FAIL",
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Authentication failed for interface HIS: invalid token",
+    "raw_line": "[2026-05-29T09:05:30] [ERROR] [PACS->HIS] AUTH_FAIL Authentication failed for interface HIS: invalid token"
+  },
+  {
+    "timestamp": "2026-05-29T09:10:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "PHARMACY",
+    "target_system": "HIS",
+    "message": "Heartbeat check to HIS OK",
+    "raw_line": "[2026-05-29T09:10:00] [INFO] [PHARMACY->HIS] HEARTBEAT Heartbeat check to HIS OK"
+  },
+  {
+    "timestamp": "2026-05-29T09:15:00",
+    "level": "WARN",
+    "error_code": "SCHEMA_MISMATCH",
+    "source_system": "PACS",
+    "target_system": "EMR",
+    "message": "Schema mismatch: field order_id type integer != empty",
+    "raw_line": "[2026-05-29T09:15:00] [WARN] [PACS->EMR] SCHEMA_MISMATCH Schema mismatch: field order_id type integer != empty"
+  },
+  {
+    "timestamp": "2026-05-29T09:20:00",
+    "level": "ERROR",
+    "error_code": "CONNECTION_REFUSED",
+    "source_system": "EMR",
+    "target_system": "RIS",
+    "message": "Connection refused by RIS on port 8083",
+    "raw_line": "[2026-05-29T09:20:00] [ERROR] [EMR->RIS] CONNECTION_REFUSED Connection refused by RIS on port 8083"
+  },
+  {
+    "timestamp": "2026-05-29T09:25:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "HIS",
+    "target_system": "MEDICAL_INSURANCE",
+    "message": "Successfully sent 15 records to MEDICAL_INSURANCE",
+    "raw_line": "[2026-05-29T09:25:00] [INFO] [HIS->MEDICAL_INSURANCE] SUCCESS Successfully sent 15 records to MEDICAL_INSURANCE"
+  },
+  {
+    "timestamp": "2026-05-29T09:30:00",
+    "level": "ERROR",
+    "error_code": "SERVICE_UNAVAILABLE",
+    "source_system": "LIS",
+    "target_system": "PACS",
+    "message": "Service PACS is currently unavailable",
+    "raw_line": "[2026-05-29T09:30:00] [ERROR] [LIS->PACS] SERVICE_UNAVAILABLE Service PACS is currently unavailable"
+  },
+  {
+    "timestamp": "2026-05-29T09:35:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "EMR",
+    "target_system": "PHARMACY",
+    "message": "Successfully sent 25 records to PHARMACY",
+    "raw_line": "[2026-05-29T09:35:00] [INFO] [EMR->PHARMACY] SUCCESS Successfully sent 25 records to PHARMACY"
+  },
+  {
+    "timestamp": "2026-05-29T09:40:00",
+    "level": "ERROR",
+    "error_code": "NULL_POINTER",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "NullPointerException at com.hospital.emr.service: response data missing required field",
+    "raw_line": "[2026-05-29T09:40:00] [ERROR] [HIS->EMR] NULL_POINTER NullPointerException at com.hospital.emr.service: response data missing required field"
+  },
+  {
+    "timestamp": "2026-05-29T09:45:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "LIS",
+    "target_system": "PACS",
+    "message": "Heartbeat check to PACS OK",
+    "raw_line": "[2026-05-29T09:45:00] [INFO] [LIS->PACS] HEARTBEAT Heartbeat check to PACS OK"
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "timestamp": "2026-05-29T06:00:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Successfully sent 100 imaging reports to HIS",
+    "raw_line": "[2026-05-29T06:00:00] [INFO] [PACS->HIS] SUCCESS imaging_reports: 100 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T06:30:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Successfully sent 50 CT scan results to HIS",
+    "raw_line": "[2026-05-29T06:30:00] [INFO] [PACS->HIS] SUCCESS CT_scan_results: 50 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T07:00:00",
+    "level": "ERROR",
+    "error_code": "TIMEOUT",
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Connection to HIS timed out after 60s during image_meta_sync",
+    "raw_line": "[2026-05-29T07:00:00] [ERROR] [PACS->HIS] TIMEOUT image_meta_sync timeout after 60s"
+  },
+  {
+    "timestamp": "2026-05-29T07:30:00",
+    "level": "ERROR",
+    "error_code": "AUTH_FAIL",
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Authentication failed: certificate expired for PACS_HIS_INTERFACE",
+    "raw_line": "[2026-05-29T07:30:00] [ERROR] [PACS->HIS] AUTH_FAIL certificate expired for PACS_HIS_INTERFACE"
+  },
+  {
+    "timestamp": "2026-05-29T08:00:00",
+    "level": "WARN",
+    "error_code": "SCHEMA_MISMATCH",
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Schema mismatch: field study_date type date != datetime in 25 records",
+    "raw_line": "[2026-05-29T08:00:00] [WARN] [PACS->HIS] SCHEMA_MISMATCH 25 records with invalid study_date type"
+  },
+  {
+    "timestamp": "2026-05-29T08:30:00",
+    "level": "ERROR",
+    "error_code": "CONNECTION_REFUSED",
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Connection refused by HIS DICOM gateway on port 11112",
+    "raw_line": "[2026-05-29T08:30:00] [ERROR] [PACS->HIS] CONNECTION_REFUSED HIS DICOM gateway port 11112 unreachable"
+  },
+  {
+    "timestamp": "2026-05-29T09:00:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "PACS",
+    "target_system": "EMR",
+    "message": "Successfully sent 30 ultrasound reports to EMR",
+    "raw_line": "[2026-05-29T09:00:00] [INFO] [PACS->EMR] SUCCESS ultrasound_reports: 30 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T09:30:00",
+    "level": "ERROR",
+    "error_code": "SERVICE_UNAVAILABLE",
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "HIS PACS service unavailable: scheduled maintenance window",
+    "raw_line": "[2026-05-29T09:30:00] [ERROR] [PACS->HIS] SERVICE_UNAVAILABLE HIS PACS service under maintenance"
+  },
+  {
+    "timestamp": "2026-05-29T10:00:00",
+    "level": "WARN",
+    "error_code": "LARGE_PAYLOAD",
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Large payload warning: image metadata size exceeds 10MB threshold",
+    "raw_line": "[2026-05-29T10:00:00] [WARN] [PACS->HIS] LARGE_PAYLOAD image metadata exceeds 10MB"
+  },
+  {
+    "timestamp": "2026-05-29T10:30:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Heartbeat check to HIS PACS service OK, latency: 12ms",
+    "raw_line": "[2026-05-29T10:30:00] [INFO] [PACS->HIS] HEARTBEAT PACS->HIS latency=12ms status=OK"
+  },
+  {
+    "timestamp": "2026-05-29T11:00:00",
+    "level": "ERROR",
+    "error_code": "NULL_POINTER",
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "NullPointerException at com.hospital.pacs.his.Connector: imaging_study is null for accession 20260529001",
+    "raw_line": "[2026-05-29T11:00:00] [ERROR] [PACS->HIS] NULL_POINTER accession 20260529001 imaging_study is null"
+  },
+  {
+    "timestamp": "2026-05-29T11:30:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Successfully sent 80 MRI scan results to HIS",
+    "raw_line": "[2026-05-29T11:30:00] [INFO] [PACS->HIS] SUCCESS MRI_scan_results: 80 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T12:00:00",
+    "level": "WARN",
+    "error_code": "PARTIAL_FAILURE",
+    "source_system": "PACS",
+    "target_system": "EMR",
+    "message": "Partial failure: 5 out of 40 X-ray reports failed to transfer to EMR",
+    "raw_line": "[2026-05-29T12:00:00] [WARN] [PACS->EMR] PARTIAL_FAILURE 5/40 X-ray reports failed to EMR"
+  },
+  {
+    "timestamp": "2026-05-29T12:30:00",
+    "level": "ERROR",
+    "error_code": "DATA_VALIDATION",
+    "source_system": "PACS",
+    "target_system": "HIS",
+    "message": "Data validation failed: required field accession_number missing in 3 records",
+    "raw_line": "[2026-05-29T12:30:00] [ERROR] [PACS->HIS] DATA_VALIDATION 3 records missing required field accession_number"
+  },
+  {
+    "timestamp": "2026-05-29T13:00:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "PACS",
+    "target_system": "EMR",
+    "message": "Successfully sent 20 PET-CT reports to EMR",
+    "raw_line": "[2026-05-29T13:00:00] [INFO] [PACS->EMR] SUCCESS PET-CT_reports: 20 records transferred"
+  }
+]

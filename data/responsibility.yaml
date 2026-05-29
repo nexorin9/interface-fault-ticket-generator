@@ -1,0 +1,109 @@
+# Responsibility definitions - 责任方定义及排查顺序规则
+# 定义各责任方的信息及其负责的排查顺序
+
+responsibility:
+  parties:
+    信息科:
+      name: "信息科"
+      team: "综合运维组"
+      contact: "info-support@hospital.local"
+      description: "负责医院信息系统综合运维"
+      priority: 1
+
+    医保办:
+      name: "医保办"
+      team: "医保系统组"
+      contact: "mi-support@hospital.local"
+      description: "负责医保接口运维"
+      priority: 2
+
+    检验科:
+      name: "检验科"
+      team: "LIS维护组"
+      contact: "lis-support@hospital.local"
+      description: "协助LIS业务支持"
+      priority: 3
+
+    放射科:
+      name: "放射科"
+      team: "PACS维护组"
+      contact: "pacs-support@hospital.local"
+      description: "协助PACS业务支持"
+      priority: 3
+
+    药剂科:
+      name: "药剂科"
+      team: "药房系统组"
+      contact: "pharmacy-support@hospital.local"
+      description: "负责药房管理系统运维"
+      priority: 3
+
+    手术室:
+      name: "手术室"
+      team: "手术麻醉系统组"
+      contact: "aims-support@hospital.local"
+      description: "协助手术麻醉系统业务支持"
+      priority: 3
+
+    ICU:
+      name: "ICU"
+      team: "ICU系统组"
+      contact: "icu-support@hospital.local"
+      description: "协助重症监护系统业务支持"
+      priority: 3
+
+    输血科:
+      name: "输血科"
+      team: "输血系统组"
+      contact: "blood-support@hospital.local"
+      description: "协助输血系统业务支持"
+      priority: 3
+
+    病理科:
+      name: "病理科"
+      team: "病理系统组"
+      contact: "pathology-support@hospital.local"
+      description: "协助病理系统业务支持"
+      priority: 3
+
+    体检科:
+      name: "体检科"
+      team: "体检系统组"
+      contact: "pe-support@hospital.local"
+      description: "协助体检系统业务支持"
+      priority: 3
+
+    心电图室:
+      name: "心电图室"
+      team: "心电系统组"
+      contact: "ecg-support@hospital.local"
+      description: "协助心电系统业务支持"
+      priority: 3
+
+    超声科:
+      name: "超声科"
+      team: "超声系统组"
+      contact: "ultrasound-support@hospital.local"
+      description: "协助超声系统业务支持"
+      priority: 3
+
+    内镜室:
+      name: "内镜室"
+      team: "内镜系统组"
+      contact: "endoscopy-support@hospital.local"
+      description: "协助内镜系统业务支持"
+      priority: 3
+
+  # 排查顺序规则：优先级数字越小越靠前
+  check_order_rules:
+    - rule: "先查叶子节点系统，再查根节点系统"
+      description: "优先检查没有下游依赖的系统"
+
+    - rule: "先查上游系统，再查下游系统"
+      description: "故障排查从数据源向数据消费方递进"
+
+    - rule: "先查核心系统，再查外围系统"
+      description: "HIS 作为核心优先保障"
+
+    - rule: "外部系统故障优先确认"
+      description: "医保等外部系统故障需先联系外部确认"

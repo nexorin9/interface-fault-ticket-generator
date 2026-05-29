@@ -1,0 +1,147 @@
+# System definitions - 系统定义及所属责任方
+# 定义医院各业务系统及其责任方信息
+
+systems:
+  HIS:
+    name: "HIS"
+    description: "医院信息系统 - 核心业务系统"
+    category: "核心业务"
+    responsibility_party: "信息科"
+    team: "HIS维护组"
+    contact: "his-support@hospital.local"
+
+  EMR:
+    name: "EMR"
+    description: "电子病历系统"
+    category: "临床系统"
+    responsibility_party: "信息科"
+    team: "EMR维护组"
+    contact: "emr-support@hospital.local"
+
+  LIS:
+    name: "LIS"
+    description: "检验信息系统"
+    category: "医技系统"
+    responsibility_party: "检验科/信息科"
+    team: "LIS维护组"
+    contact: "lis-support@hospital.local"
+
+  PACS:
+    name: "PACS"
+    description: "影像存档与通信系统"
+    category: "医技系统"
+    responsibility_party: "放射科/信息科"
+    team: "PACS维护组"
+    contact: "pacs-support@hospital.local"
+
+  RIS:
+    name: "RIS"
+    description: "放射信息系统"
+    category: "医技系统"
+    responsibility_party: "放射科/信息科"
+    team: "RIS维护组"
+    contact: "ris-support@hospital.local"
+
+  PHARMACY:
+    name: "PHARMACY"
+    description: "药房管理系统"
+    category: "药品管理"
+    responsibility_party: "药剂科/信息科"
+    team: "药房系统组"
+    contact: "pharmacy-support@hospital.local"
+
+  MEDICAL_INSURANCE:
+    name: "MEDICAL_INSURANCE"
+    description: "医保系统（外部）"
+    category: "外部系统"
+    responsibility_party: "医保办/信息科"
+    team: "医保系统组"
+    contact: "mi-support@hospital.local"
+
+  OUTPATIENT:
+    name: "OUTPATIENT"
+    description: "门诊系统"
+    category: "门诊业务"
+    responsibility_party: "信息科"
+    team: "门诊系统组"
+    contact: "outpatient-support@hospital.local"
+
+  INPATIENT:
+    name: "INPATIENT"
+    description: "住院系统"
+    category: "住院业务"
+    responsibility_party: "信息科"
+    team: "住院系统组"
+    contact: "inpatient-support@hospital.local"
+
+  ECG:
+    name: "ECG"
+    description: "心电图系统"
+    category: "医技系统"
+    responsibility_party: "心电图室/信息科"
+    team: "心电系统组"
+    contact: "ecg-support@hospital.local"
+
+  ULTRASOUND:
+    name: "ULTRASOUND"
+    description: "超声系统"
+    category: "医技系统"
+    responsibility_party: "超声科/信息科"
+    team: "超声系统组"
+    contact: "ultrasound-support@hospital.local"
+
+  ENDOSCOPY:
+    name: "ENDOSCOPY"
+    description: "内镜系统"
+    category: "医技系统"
+    responsibility_party: "内镜室/信息科"
+    team: "内镜系统组"
+    contact: "endoscopy-support@hospital.local"
+
+  AIMS:
+    name: "AIMS"
+    description: "手术麻醉系统"
+    category: "临床系统"
+    responsibility_party: "手术室/信息科"
+    team: "手术麻醉系统组"
+    contact: "aims-support@hospital.local"
+
+  ICU:
+    name: "ICU"
+    description: "重症监护系统"
+    category: "临床系统"
+    responsibility_party: "ICU/信息科"
+    team: "ICU系统组"
+    contact: "icu-support@hospital.local"
+
+  BLOOD:
+    name: "BLOOD"
+    description: "输血管理系统"
+    category: "临床系统"
+    responsibility_party: "输血科/信息科"
+    team: "输血系统组"
+    contact: "blood-support@hospital.local"
+
+  PATHOLOGY:
+    name: "PATHOLOGY"
+    description: "病理系统"
+    category: "医技系统"
+    responsibility_party: "病理科/信息科"
+    team: "病理系统组"
+    contact: "pathology-support@hospital.local"
+
+  PE:
+    name: "PE"
+    description: "体检系统"
+    category: "健康体检"
+    responsibility_party: "体检科/信息科"
+    team: "体检系统组"
+    contact: "pe-support@hospital.local"
+
+  REGIONAL:
+    name: "REGIONAL"
+    description: "区域医疗平台"
+    category: "区域平台"
+    responsibility_party: "信息科/区域数据中心"
+    team: "区域平台组"
+    contact: "regional-support@hospital.local"

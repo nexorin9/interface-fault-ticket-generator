@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: python-stage
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: node-stage
+    volumes:
+      - ./data:/app/data
+      - ./dist:/app/dist
+    entrypoint: ["node", "dist/cli.js"]
+    profiles:
+      - cli  # only started with: docker-compose run cli
+    depends_on:
+      - api

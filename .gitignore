@@ -1,0 +1,37 @@
+# Environment
+.env
+venv/
+.venv/
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+target/
+
+# Test and coverage
+coverage/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Data and logs (keep sample data in data/, only exclude runtime files)
+logs/
+*.db
+*.log
+*.tmp
+*.temp
+
+# Runtime HTML reports (keep sample data)
+*.html
+report_from_cli.html
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Project specific
+score.json

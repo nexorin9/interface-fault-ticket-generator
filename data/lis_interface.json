@@ -1,0 +1,137 @@
+[
+  {
+    "timestamp": "2026-05-29T06:30:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Successfully sent 500 lab results to HIS",
+    "raw_line": "[2026-05-29T06:30:00] [INFO] [LIS->HIS] SUCCESS lab_results_batch: 500 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T06:45:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Successfully sent 200 blood transfusion records to HIS",
+    "raw_line": "[2026-05-29T06:45:00] [INFO] [LIS->HIS] SUCCESS blood_transfusion: 200 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T07:00:00",
+    "level": "ERROR",
+    "error_code": "TIMEOUT",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Connection to HIS timed out after 90s during result_push",
+    "raw_line": "[2026-05-29T07:00:00] [ERROR] [LIS->HIS] TIMEOUT result_push timeout after 90s"
+  },
+  {
+    "timestamp": "2026-05-29T07:15:00",
+    "level": "ERROR",
+    "error_code": "AUTH_FAIL",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Authentication failed: API key invalid for LIS_HIS_BRIDGE",
+    "raw_line": "[2026-05-29T07:15:00] [ERROR] [LIS->HIS] AUTH_FAIL invalid API key for LIS_HIS_BRIDGE"
+  },
+  {
+    "timestamp": "2026-05-29T07:30:00",
+    "level": "WARN",
+    "error_code": "SCHEMA_MISMATCH",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Schema mismatch: field test_date type string != datetime in 12 records",
+    "raw_line": "[2026-05-29T07:30:00] [WARN] [LIS->HIS] SCHEMA_MISMATCH 12 records with invalid test_date format"
+  },
+  {
+    "timestamp": "2026-05-29T07:45:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "HIS",
+    "target_system": "LIS",
+    "message": "Received 150 order requests from HIS, processed successfully",
+    "raw_line": "[2026-05-29T07:45:00] [INFO] [HIS->LIS] SUCCESS received 150 orders from HIS"
+  },
+  {
+    "timestamp": "2026-05-29T08:00:00",
+    "level": "ERROR",
+    "error_code": "CONNECTION_REFUSED",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Connection refused by HIS on port 8080",
+    "raw_line": "[2026-05-29T08:00:00] [ERROR] [LIS->HIS] CONNECTION_REFUSED HIS port 8080 unreachable"
+  },
+  {
+    "timestamp": "2026-05-29T08:15:00",
+    "level": "ERROR",
+    "error_code": "SERVICE_UNAVAILABLE",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "HIS service unavailable: database connection pool exhausted",
+    "raw_line": "[2026-05-29T08:15:00] [ERROR] [LIS->HIS] SERVICE_UNAVAILABLE database connection pool exhausted"
+  },
+  {
+    "timestamp": "2026-05-29T08:30:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Heartbeat check to HIS OK, response time: 8ms",
+    "raw_line": "[2026-05-29T08:30:00] [INFO] [LIS->HIS] HEARTBEAT LIS->HIS latency=8ms status=OK"
+  },
+  {
+    "timestamp": "2026-05-29T08:45:00",
+    "level": "WARN",
+    "error_code": "PARTIAL_FAILURE",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Partial failure: 15 out of 500 records failed to transfer",
+    "raw_line": "[2026-05-29T08:45:00] [WARN] [LIS->HIS] PARTIAL_FAILURE 15/500 records failed transfer"
+  },
+  {
+    "timestamp": "2026-05-29T09:00:00",
+    "level": "ERROR",
+    "error_code": "NULL_POINTER",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "NullPointerException at com.hospital.lis.Connector: lab_result is null for order 20260529001",
+    "raw_line": "[2026-05-29T09:00:00] [ERROR] [LIS->HIS] NULL_POINTER order 20260529001 lab_result is null"
+  },
+  {
+    "timestamp": "2026-05-29T09:15:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Successfully sent 80 pathology reports to HIS",
+    "raw_line": "[2026-05-29T09:15:00] [INFO] [LIS->HIS] SUCCESS pathology_reports: 80 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T09:30:00",
+    "level": "WARN",
+    "error_code": "DUPLICATE_KEY",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Duplicate key error: 3 records already exist in HIS with same order_id",
+    "raw_line": "[2026-05-29T09:30:00] [WARN] [LIS->HIS] DUPLICATE_KEY 3 records duplicate in HIS"
+  },
+  {
+    "timestamp": "2026-05-29T09:45:00",
+    "level": "ERROR",
+    "error_code": "DATA_VALIDATION",
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Data validation failed: required field specimen_id missing in 8 records",
+    "raw_line": "[2026-05-29T09:45:00] [ERROR] [LIS->HIS] DATA_VALIDATION 8 records missing required field specimen_id"
+  },
+  {
+    "timestamp": "2026-05-29T10:00:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "LIS",
+    "target_system": "HIS",
+    "message": "Successfully sent 300 immunization records to HIS",
+    "raw_line": "[2026-05-29T10:00:00] [INFO] [LIS->HIS] SUCCESS immunization_records: 300 records transferred"
+  }
+]

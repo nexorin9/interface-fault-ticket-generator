@@ -1,0 +1,285 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "title": "接口故障工单生成器 API",
+    "description": "对接 HIS/EMR/LIS/PACS 接口日志，输入错误码和时间范围，自动归类为「业务语义+责任方+排查顺序」，生成结构化工单。面向信息科工程师。",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Interface Fault Ticket Generator"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "本地开发服务器"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": ["根节点"],
+        "summary": "服务信息",
+        "description": "返回服务基本信息及文档链接",
+        "operationId": "getRoot",
+        "responses": {
+          "200": {
+            "description": "服务信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "service": {"type": "string", "example": "接口故障工单生成器"},
+                    "version": {"type": "string", "example": "1.0.0"},
+                    "docs": {"type": "string", "example": "/docs"},
+                    "redoc": {"type": "string", "example": "/redoc"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": ["健康检查"],
+        "summary": "健康检查",
+        "description": "返回服务健康状态",
+        "operationId": "healthCheck",
+        "security": [{"ApiKeyAuth": []}],
+        "responses": {
+          "200": {
+            "description": "服务健康",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {"type": "string", "example": "healthy"},
+                    "service": {"type": "string", "example": "interface-fault-ticket-generator"},
+                    "version": {"type": "string", "example": "1.0.0"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/systems": {
+      "get": {
+        "tags": ["系统信息"],
+        "summary": "获取支持的系统列表",
+        "description": "返回所有支持的系统及其责任方映射",
+        "operationId": "getSystems",
+        "security": [{"ApiKeyAuth": []}],
+        "responses": {
+          "200": {
+            "description": "系统列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemsResponse"
+                }
+              }
+            }
+          },
+          "401": {"description": "缺少 API Key"},
+          "403": {"description": "无效的 API Key"}
+        }
+      }
+    },
+    "/analyze": {
+      "post": {
+        "tags": ["日志分析"],
+        "summary": "分析日志并生成工单",
+        "description": "接收日志条目列表，返回分类结果和格式化工单",
+        "operationId": "analyzeLogs",
+        "security": [{"ApiKeyAuth": []}],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "分析结果",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          },
+          "400": {"description": "logs 数组不能为空"},
+          "401": {"description": "缺少 API Key"},
+          "403": {"description": "无效的 API Key"},
+          "500": {"description": "处理日志条目时出错"}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "API Key 认证。可以通过环境变量 API_KEYS 或 INTERFACE_TICKET_API_KEY 设置多个密钥（逗号分隔）。"
+      }
+    },
+    "schemas": {
+      "LogEntryRequest": {
+        "type": "object",
+        "required": ["source_system", "message"],
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "日志时间戳，ISO 8601 格式",
+            "example": "2026-05-29T10:30:00Z"
+          },
+          "level": {
+            "type": "string",
+            "description": "日志级别",
+            "enum": ["ERROR", "WARN", "INFO", "DEBUG"],
+            "default": "ERROR"
+          },
+          "error_code": {
+            "type": "string",
+            "description": "错误码",
+            "example": "TIMEOUT"
+          },
+          "source_system": {
+            "type": "string",
+            "description": "源系统名称",
+            "example": "HIS"
+          },
+          "target_system": {
+            "type": "string",
+            "description": "目标系统名称",
+            "example": "EMR"
+          },
+          "message": {
+            "type": "string",
+            "description": "原始日志消息内容",
+            "example": "Connection timeout after 30000ms"
+          },
+          "raw_line": {
+            "type": "string",
+            "description": "原始日志行"
+          }
+        }
+      },
+      "AnalyzeRequest": {
+        "type": "object",
+        "required": ["logs"],
+        "properties": {
+          "logs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogEntryRequest"
+            },
+            "description": "要分析的日志条目列表"
+          },
+          "return_format": {
+            "type": "string",
+            "description": "输出格式",
+            "enum": ["json", "csv", "md", "text"],
+            "default": "json"
+          }
+        }
+      },
+      "ClassificationResultResponse": {
+        "type": "object",
+        "properties": {
+          "timestamp": {"type": "string"},
+          "level": {"type": "string"},
+          "error_code": {"type": "string"},
+          "source_system": {"type": "string"},
+          "target_system": {"type": "string"},
+          "business_semantic": {"type": "string", "description": "业务语义"},
+          "error_description": {"type": "string", "description": "错误描述"},
+          "priority": {"type": "string", "description": "优先级，如 P1/P2/P3/P4"},
+          "responsibility_party": {"type": "string", "description": "责任方"},
+          "responsibility_team": {"type": "string", "description": "责任团队"},
+          "responsibility_contact": {"type": "string"},
+          "troubleshooting_steps": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "排查步骤列表"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["high", "medium", "low"],
+            "description": "置信度"
+          },
+          "diagnosis_order": {"type": "integer", "description": "排查顺序号"},
+          "notes": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "备注信息"
+          },
+          "formatted_ticket": {"type": "string", "description": "格式化工单文本"}
+        }
+      },
+      "AnalyzeResponse": {
+        "type": "object",
+        "properties": {
+          "total": {"type": "integer", "description": "结果总数"},
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClassificationResultResponse"
+            }
+          }
+        }
+      },
+      "SystemInfo": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string", "description": "系统名称"},
+          "description": {"type": "string", "description": "系统描述"},
+          "party": {"type": "string", "description": "责任方"},
+          "team": {"type": "string", "description": "责任团队"}
+        }
+      },
+      "SystemsResponse": {
+        "type": "object",
+        "properties": {
+          "systems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SystemInfo"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "根节点",
+      "description": "服务根路径"
+    },
+    {
+      "name": "健康检查",
+      "description": "服务健康状态检查"
+    },
+    {
+      "name": "系统信息",
+      "description": "获取支持的系统列表"
+    },
+    {
+      "name": "日志分析",
+      "description": "核心功能：分析日志并生成工单"
+    }
+  ]
+}

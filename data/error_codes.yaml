@@ -1,0 +1,99 @@
+# Error code definitions for interface fault diagnosis
+# 错误码定义 - 错误码到业务语义的映射
+
+error_codes:
+  TIMEOUT:
+    business_semantic: "接口响应超时"
+    description: "目标系统未在规定时间内响应"
+    description_en: "Target system did not respond within specified time"
+    default_priority: "P2"
+
+  AUTH_FAIL:
+    business_semantic: "认证失败"
+    description: "身份认证或授权校验失败"
+    description_en: "Identity authentication or authorization verification failed"
+    default_priority: "P1"
+
+  SCHEMA_MISMATCH:
+    business_semantic: "数据格式不匹配"
+    description: "接口数据字段格式或类型与预期不符"
+    description_en: "Interface data field format or type does not match expected"
+    default_priority: "P3"
+
+  NULL_POINTER:
+    business_semantic: "空指针异常"
+    description: "程序执行时遇到空引用"
+    description_en: "Program encountered null reference during execution"
+    default_priority: "P2"
+
+  CONNECTION_REFUSED:
+    business_semantic: "连接被拒绝"
+    description: "无法建立网络连接"
+    description_en: "Unable to establish network connection"
+    default_priority: "P1"
+
+  CONNECTION_TIMEOUT:
+    business_semantic: "连接超时"
+    description: "建立连接时超时"
+    description_en: "Connection establishment timeout"
+    default_priority: "P2"
+
+  SERVICE_UNAVAILABLE:
+    business_semantic: "服务不可用"
+    description: "目标服务未启动或维护中"
+    description_en: "Target service is not started or under maintenance"
+    default_priority: "P1"
+
+  INVALID_PARAM:
+    business_semantic: "参数错误"
+    description: "请求参数不符合接口规范"
+    description_en: "Request parameters do not conform to interface specification"
+    default_priority: "P3"
+
+  DATA_MISSING:
+    business_semantic: "数据缺失"
+    description: "必需的数据字段为空或缺失"
+    description_en: "Required data field is empty or missing"
+    default_priority: "P3"
+
+  FORMAT_ERROR:
+    business_semantic: "格式错误"
+    description: "数据格式不符合接口协议"
+    description_en: "Data format does not conform to interface protocol"
+    default_priority: "P3"
+
+  DUPLICATE_KEY:
+    business_semantic: "主键冲突"
+    description: "插入数据主键已存在"
+    description_en: "Inserted data primary key already exists"
+    default_priority: "P3"
+
+  FOREIGN_KEY_VIOLATION:
+    business_semantic: "外键约束错误"
+    description: "关联数据不存在或已删除"
+    description_en: "Related data does not exist or has been deleted"
+    default_priority: "P3"
+
+  PERMISSION_DENIED:
+    business_semantic: "权限不足"
+    description: "当前用户无权执行此操作"
+    description_en: "Current user does not have permission to perform this operation"
+    default_priority: "P2"
+
+  RATE_LIMIT:
+    business_semantic: "请求频率超限"
+    description: "接口调用频率超出限制"
+    description_en: "Interface call frequency exceeded limit"
+    default_priority: "P3"
+
+  NETWORK_ERROR:
+    business_semantic: "网络错误"
+    description: "网络通信过程中发生错误"
+    description_en: "Network communication error occurred"
+    default_priority: "P2"
+
+  UNKNOWN:
+    business_semantic: "未知错误"
+    description: "无法分类的未知错误"
+    description_en: "Unclassifiable unknown error"
+    default_priority: "P4"

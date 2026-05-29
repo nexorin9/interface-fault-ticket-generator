@@ -1,0 +1,1 @@
+# Interface Fault Ticket Generator - Adapters Package

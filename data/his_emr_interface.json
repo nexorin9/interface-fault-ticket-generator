@@ -1,0 +1,137 @@
+[
+  {
+    "timestamp": "2026-05-29T07:00:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Successfully sent 120 patient admission records to EMR",
+    "raw_line": "[2026-05-29T07:00:00] [INFO] [HIS->EMR] SUCCESS admission_batch: 120 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T07:15:30",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Successfully sent 85 prescription records to EMR",
+    "raw_line": "[2026-05-29T07:15:30] [INFO] [HIS->EMR] SUCCESS prescription_batch: 85 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T07:30:00",
+    "level": "ERROR",
+    "error_code": "TIMEOUT",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Connection to EMR timed out after 120s during patient_data_sync",
+    "raw_line": "[2026-05-29T07:30:00] [ERROR] [HIS->EMR] TIMEOUT patient_data_sync failed: connection timeout after 120s"
+  },
+  {
+    "timestamp": "2026-05-29T07:45:15",
+    "level": "ERROR",
+    "error_code": "AUTH_FAIL",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Authentication failed: token expired for user HIS_SYNC_USER",
+    "raw_line": "[2026-05-29T07:45:15] [ERROR] [HIS->EMR] AUTH_FAIL token expired: HIS_SYNC_USER authentication failed"
+  },
+  {
+    "timestamp": "2026-05-29T08:00:00",
+    "level": "WARN",
+    "error_code": "SCHEMA_MISMATCH",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Schema mismatch: field discharge_date type datetime != null in record 4521",
+    "raw_line": "[2026-05-29T08:00:00] [WARN] [HIS->EMR] SCHEMA_MISMATCH record_id=4521: discharge_date schema violation"
+  },
+  {
+    "timestamp": "2026-05-29T08:15:00",
+    "level": "ERROR",
+    "error_code": "CONNECTION_REFUSED",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Connection refused by EMR API endpoint /api/emr/receive on port 8443",
+    "raw_line": "[2026-05-29T08:15:00] [ERROR] [HIS->EMR] CONNECTION_REFUSED EMR endpoint /api/emr/receive not reachable"
+  },
+  {
+    "timestamp": "2026-05-29T08:30:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "EMR",
+    "target_system": "HIS",
+    "message": "Received 200 patient records from HIS, processing complete",
+    "raw_line": "[2026-05-29T08:30:00] [INFO] [EMR->HIS] SUCCESS received 200 records from HIS"
+  },
+  {
+    "timestamp": "2026-05-29T08:45:00",
+    "level": "ERROR",
+    "error_code": "SERVICE_UNAVAILABLE",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "EMR service unavailable: scheduled maintenance in progress",
+    "raw_line": "[2026-05-29T08:45:00] [ERROR] [HIS->EMR] SERVICE_UNAVAILABLE EMR under maintenance"
+  },
+  {
+    "timestamp": "2026-05-29T09:00:00",
+    "level": "WARN",
+    "error_code": "RATE_LIMIT",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Rate limit exceeded: 1000 requests/minute for EMR interface",
+    "raw_line": "[2026-05-29T09:00:00] [WARN] [HIS->EMR] RATE_LIMIT interface rate limit exceeded"
+  },
+  {
+    "timestamp": "2026-05-29T09:15:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Successfully sent 300 diagnostic records to EMR",
+    "raw_line": "[2026-05-29T09:15:00] [INFO] [HIS->EMR] SUCCESS diagnosis_batch: 300 records transferred"
+  },
+  {
+    "timestamp": "2026-05-29T09:30:00",
+    "level": "ERROR",
+    "error_code": "DATA_VALIDATION",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Data validation failed: patient_id format incorrect in 5 records",
+    "raw_line": "[2026-05-29T09:30:00] [ERROR] [HIS->EMR] DATA_VALIDATION 5 records with invalid patient_id format"
+  },
+  {
+    "timestamp": "2026-05-29T09:45:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "EMR",
+    "target_system": "HIS",
+    "message": "Heartbeat check from EMR to HIS OK, latency: 15ms",
+    "raw_line": "[2026-05-29T09:45:00] [INFO] [EMR->HIS] HEARTBEAT EMR->HIS latency=15ms status=OK"
+  },
+  {
+    "timestamp": "2026-05-29T10:00:00",
+    "level": "ERROR",
+    "error_code": "NULL_POINTER",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "NullPointerException at com.hospital.his.emr.Connector: patient_data is null",
+    "raw_line": "[2026-05-29T10:00:00] [ERROR] [HIS->EMR] NULL_POINTER com.hospital.his.emr.Connector patient_data is null"
+  },
+  {
+    "timestamp": "2026-05-29T10:15:00",
+    "level": "WARN",
+    "error_code": "RETRY_EXHAUSTED",
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Retry exhausted for batch transfer after 3 attempts",
+    "raw_line": "[2026-05-29T10:15:00] [WARN] [HIS->EMR] RETRY_EXHAUSTED batch transfer failed after 3 retries"
+  },
+  {
+    "timestamp": "2026-05-29T10:30:00",
+    "level": "INFO",
+    "error_code": null,
+    "source_system": "HIS",
+    "target_system": "EMR",
+    "message": "Successfully sent 50 surgery schedule records to EMR",
+    "raw_line": "[2026-05-29T10:30:00] [INFO] [HIS->EMR] SUCCESS surgery_schedule: 50 records transferred"
+  }
+]

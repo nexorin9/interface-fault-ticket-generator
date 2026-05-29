@@ -1,0 +1,112 @@
+# System dependency topology - 系统依赖拓扑
+# 定义各系统之间的依赖关系，用于故障排查顺序排序
+# 排查原则：优先检查无上游依赖的系统（叶子节点），再逆向排查
+
+topology:
+  # HIS 是核心枢纽，依赖医保
+  HIS:
+    name: "HIS"
+    depends_on: ["MEDICAL_INSURANCE"]
+    description: "医院信息系统 - 核心业务系统"
+
+  # EMR 依赖 HIS 获取患者数据
+  EMR:
+    name: "EMR"
+    depends_on: ["HIS"]
+    description: "电子病历系统"
+
+  # LIS 向 HIS 发送检验结果
+  LIS:
+    name: "LIS"
+    depends_on: ["HIS"]
+    description: "检验信息系统"
+
+  # PACS 向 HIS 发送影像
+  PACS:
+    name: "PACS"
+    depends_on: ["HIS"]
+    description: "影像存档与通信系统"
+
+  # RIS 依赖 PACS
+  RIS:
+    name: "RIS"
+    depends_on: ["PACS", "HIS"]
+    description: "放射信息系统"
+
+  # 药房系统
+  PHARMACY:
+    name: "PHARMACY"
+    depends_on: ["HIS"]
+    description: "药房管理系统"
+
+  # 医保系统 - 外部系统，无内部依赖
+  MEDICAL_INSURANCE:
+    name: "MEDICAL_INSURANCE"
+    depends_on: []
+    description: "医保系统（外部）"
+
+  # 门诊系统
+  OUTPATIENT:
+    name: "OUTPATIENT"
+    depends_on: ["HIS", "MEDICAL_INSURANCE"]
+    description: "门诊系统"
+
+  # 住院系统
+  INPATIENT:
+    name: "INPATIENT"
+    depends_on: ["HIS", "MEDICAL_INSURANCE"]
+    description: "住院系统"
+
+  # 心电系统
+  ECG:
+    name: "ECG"
+    depends_on: ["HIS"]
+    description: "心电图系统"
+
+  # 超声系统
+  ULTRASOUND:
+    name: "ULTRASOUND"
+    depends_on: ["HIS"]
+    description: "超声系统"
+
+  # 内镜系统
+  ENDOSCOPY:
+    name: "ENDOSCOPY"
+    depends_on: ["HIS"]
+    description: "内镜系统"
+
+  # 手术麻醉系统
+  AIMS:
+    name: "AIMS"
+    depends_on: ["HIS", "EMR"]
+    description: "手术麻醉系统"
+
+  # 重症监护系统
+  ICU:
+    name: "ICU"
+    depends_on: ["HIS", "EMR"]
+    description: "重症监护系统"
+
+  # 输血系统
+  BLOOD:
+    name: "BLOOD"
+    depends_on: ["HIS", "EMR"]
+    description: "输血管理系统"
+
+  # 病理系统
+  PATHOLOGY:
+    name: "PATHOLOGY"
+    depends_on: ["HIS"]
+    description: "病理系统"
+
+  # 体检系统
+  PE:
+    name: "PE"
+    depends_on: ["HIS"]
+    description: "体检系统"
+
+  # 区域平台 - 汇聚多个系统数据
+  REGIONAL:
+    name: "REGIONAL"
+    depends_on: ["HIS", "EMR", "LIS", "PACS"]
+    description: "区域医疗平台"
